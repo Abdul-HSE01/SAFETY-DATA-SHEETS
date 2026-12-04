@@ -24,7 +24,7 @@
     .brand small{display:block;color:var(--muted);font:500 11px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
     .top-link{font-size:13px;font-weight:600;text-decoration:none;color:#536777}
     .top-link:hover{color:var(--teal)}
-    .hero{position:relative;min-height:370px;display:flex;align-items:center;overflow:hidden;background-color:#102b3f;background-image:linear-gradient(90deg,rgba(8,31,45,.94) 0%,rgba(8,31,45,.82) 48%,rgba(8,31,45,.48) 100%),url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=2000&q=85');background-size:cover;background-position:center 48%;color:#fff}
+    .hero{position:relative;min-height:370px;display:flex;align-items:center;overflow:hidden;background-color:#102b3f;background-image:linear-gradient(90deg,rgba(8,31,45,.94) 0%,rgba(8,31,45,.82) 48%,rgba(8,31,45,.45) 100%),url('./Chemical%20Safety.webp');background-size:cover;background-position:center 45%;color:#fff}
     .hero:after{content:'';position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,var(--teal),#54b8a1,var(--amber))}
     .hero-inner{position:relative;z-index:1;padding:52px 0 58px}
     .eyebrow{display:flex;align-items:center;gap:9px;color:#a8e1d5;text-transform:uppercase;font-size:11px;letter-spacing:.15em;font-weight:700}
@@ -42,7 +42,7 @@
     .count{white-space:nowrap;color:#526675;font-size:12px;font-weight:700;background:#eaf1f2;border-radius:20px;padding:7px 11px}
     .search-wrap{position:relative;margin:19px 0 14px}
     .search-wrap svg{position:absolute;width:19px;height:19px;left:17px;top:50%;transform:translateY(-50%);color:#82939d;pointer-events:none}
-    #search{width:100%;height:56px;border:1px solid #dce5e8;border-radius:12px;background:#fff;padding:0 54px 0 48px;font:500 14px 'DM Sans',sans-serif;color:var(--ink);box-shadow:0 4px 16px #16334508;outline:none}
+    #search{width:100%;height:56px;border:1px solid #dce5e8;border-radius:12px;background:#fff;padding:0 70px 0 48px;font:500 14px 'DM Sans',sans-serif;color:var(--ink);box-shadow:0 4px 16px #16334508;outline:none}
     #search:focus{border-color:#53a9a0;box-shadow:0 0 0 4px #127b7819}
     #search::placeholder{color:#94a2aa}
     .shortcut{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:11px;color:#82919a;border:1px solid #e1e8eb;border-radius:5px;padding:3px 6px;background:#fafcfc}
@@ -67,7 +67,7 @@
     .footer-inner{padding:21px 0;display:flex;justify-content:space-between;gap:20px;color:#7a8b94;font-size:11px}
     .footer-inner strong{color:#526675}
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.topbar{height:65px}.topbar-inner,main,.hero-inner,.footer-inner{width:calc(100% - 30px)}.top-link{font-size:12px}.hero{min-height:300px;background-position:60% center}.grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column;gap:10px}.footer-inner{flex-direction:column;gap:5px}.shortcut{display:none}}
+    @media(max-width:560px){.topbar{height:65px}.topbar-inner,main,.hero-inner,.footer-inner{width:calc(100% - 30px)}.top-link{font-size:12px}.hero{min-height:300px;background-position:60% center}.hero-inner{padding:43px 0 50px}.hero p{font-size:14px}.grid{grid-template-columns:1fr}.section-heading{align-items:center}h2{font-size:20px}.footer-inner{flex-direction:column;gap:5px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -102,7 +102,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <label for="search" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Search safety data sheets</label>
         <input id="search" type="search" placeholder="Search products, e.g. WD-40, paint, Loctite…" autocomplete="off">
-        <span class="shortcut" aria-hidden="true">⌘ K</span>
+        <span class="shortcut" aria-hidden="true">Ctrl K</span>
       </div>
       <div class="filters" role="group" aria-label="Filter documents by type" id="filters">
         <button class="filter active" type="button" data-category="All" aria-pressed="true">All documents</button>
@@ -118,18 +118,51 @@
   </main>
   <footer><div class="footer-inner"><span><strong>COSHH Cabinet</strong> · Safety Data Sheet quick access</span><span>Check each document for its revision date and product-specific guidance.</span></div></footer>
   <script>
+    // Keep these filenames in sync with the PDF documents in the repository root.
     const documents = [
-      ['7HF BLACK MAGNETIC INK','Other'],['BLACK PAINT SPRAY','Aerosols'],['BLUE PAINT SPRAY','Aerosols'],['BOR YAGI','Other'],
-      ['CRC CO-CONTACT CLEANER','Cleaners'],['DEGREASER','Cleaners'],['DENSYL TAPE','Other'],['F1 RED SPRAY PAINT','Aerosols'],
-      ['F1 WHITE SPRAY PAINT','Aerosols'],['GREASE','Lubricants'],['Gasket Jointing Blue','Adhesives'],['HD4 15W40','Lubricants'],
-      ['LOCTITE 243','Adhesives'],['LOCTITE 270','Adhesives'],['LOCTITE 271','Adhesives'],['LOCTITE 406','Adhesives'],
-      ['LOCTITE 567','Adhesives'],['LOCTITE 572','Adhesives'],['LOCTITE 574','Adhesives'],['LOCTITE 577','Adhesives'],
-      ['LOCTITE 638','Adhesives'],['LOCTITE 660','Adhesives','PDF'],['MENQUI AUTO SPRAY PAINT','Aerosols'],['MITRE KIT','Adhesives'],
-      ['MOLYKOTE','Lubricants'],['Microbial Booster','Other'],['Non drying prussian blue','Other'],['OIL','Lubricants'],
-      ['POLITEK Paint Remover','Cleaners'],['RED PAINT SPRAY','Aerosols'],['RED RTV SILICONE','Adhesives'],['RED WARNISH SPRAY','Aerosols'],
-      ['SILVER PAINT SPRAY','Aerosols'],['SKC-S Solvent Cleaner','Cleaners'],['SKL-SP2 RED PENETRANT','Other'],['SPRAY NINE','Cleaners'],
-      ['THINNER','Cleaners'],['TOP X WHITE PAINT SPRAY','Aerosols'],['V10 OIL','Lubricants'],['WCP-2 WHITE CONTRAST PAINT','Aerosols'],
-      ['WD-40','Lubricants'],['WHITE PAINT SPRAY','Aerosols'],['YELLOW PAINT SPRAY','Aerosols']
+      ['7HF BLACK MAGNETIC INK','Other','7HF BLACK MAGNETIC INK.pdf'],
+      ['BLACK PAINT SPRAY','Aerosols','BLACK PAINT SPRAY.pdf'],
+      ['BLUE PAINT SPRAY','Aerosols','BLUE PAINT SPRAY.pdf'],
+      ['BOR YAGI','Other','BOR YAGI.pdf'],
+      ['CRC CO-CONTACT CLEANER','Cleaners','CRC CO-CONTACT CLEANER.pdf'],
+      ['DEGREASER','Cleaners','DEGREASER.pdf'],
+      ['DENSYL TAPE','Other','DENSYL TAPE.pdf'],
+      ['F1 RED SPRAY PAINT','Aerosols','F1 RED SPRAY PAINT.pdf'],
+      ['F1 WHITE SPRAY PAINT','Aerosols','F1 WHITE SPRAY PAINT.pdf'],
+      ['GREASE','Lubricants','GREASE.pdf'],
+      ['Gasket Jointing Blue','Adhesives','Gasket Jointing Blue.pdf'],
+      ['HD4 15W40','Lubricants','HD4 15W40.pdf'],
+      ['LOCTITE 243','Adhesives','LOCTITE 243.pdf'],
+      ['LOCTITE 270','Adhesives','LOCTITE 270.pdf'],
+      ['LOCTITE 271','Adhesives','LOCTITE 271.pdf'],
+      ['LOCTITE 406','Adhesives','LOCTITE 406.pdf'],
+      ['LOCTITE 567','Adhesives','LOCTITE 567.pdf'],
+      ['LOCTITE 572','Adhesives','LOCTITE 572.pdf'],
+      ['LOCTITE 574','Adhesives','LOCTITE 574.pdf'],
+      ['LOCTITE 577','Adhesives','LOCTITE 577.pdf'],
+      ['LOCTITE 638','Adhesives','LOCTITE 638.pdf'],
+      ['LOCTITE 660','Adhesives','LOCTITE 660.PDF'],
+      ['MENQUI AUTO SPRAY PAINT','Aerosols','MENQUI AUTO SPRAY PAINT.pdf'],
+      ['MITRE KIT','Adhesives','MITRE KIT.pdf'],
+      ['MOLYKOTE','Lubricants','MOLYKOTE.pdf'],
+      ['Microbial Booster','Other','Microbial Booster.pdf'],
+      ['Non drying prussian blue','Other','Non drying prussian blue.pdf'],
+      ['OIL','Lubricants','OIL.pdf'],
+      ['POLITEK Paint Remover','Cleaners','POLITEK Paint Remover.pdf'],
+      ['RED PAINT SPRAY','Aerosols','RED PAINT SPRAY.pdf'],
+      ['RED RTV SILICONE','Adhesives','RED RTV SILICONE.pdf'],
+      ['RED WARNISH SPRAY','Aerosols','RED WARNISH SPRAY.pdf'],
+      ['SILVER PAINT SPRAY','Aerosols','SILVER PAINT SPRAY.pdf'],
+      ['SKC-S Solvent Cleaner','Cleaners','SKC-S Solvent Cleaner.pdf'],
+      ['SKL-SP2 RED PENETRANT','Other','SKL-SP2 RED PENETRANT.pdf'],
+      ['SPRAY NINE','Cleaners','SPRAY NINE.pdf'],
+      ['THINNER','Cleaners','THINNER.pdf'],
+      ['TOP X WHITE PAINT SPRAY','Aerosols','TOP X WHITE PAINT SPRAY.pdf'],
+      ['V10 OIL','Lubricants','V10 OIL.pdf'],
+      ['WCP-2 WHITE CONTRAST PAINT','Aerosols','WCP-2 WHITE CONTRAST PAINT.pdf'],
+      ['WD-40','Lubricants','WD-40.pdf'],
+      ['WHITE PAINT SPRAY','Aerosols','WHITE PAINT SPRAY.pdf'],
+      ['YELLOW PAINT SPRAY','Aerosols','YELLOW PAINT SPRAY.pdf']
     ];
     const grid=document.getElementById('document-grid');
     const input=document.getElementById('search');
@@ -138,16 +171,15 @@
     let activeCategory='All';
     const categoryNames={Aerosols:'Aerosols & paints',Adhesives:'Adhesives & sealants',Lubricants:'Oils & lubricants',Cleaners:'Cleaners & solvents',Other:'Other products'};
     const fileIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>';
-    const openIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>';
+    const openIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
     function render(){
       const query=input.value.trim().toLocaleLowerCase();
       const shown=documents.filter(([name,category])=>(activeCategory==='All'||category===activeCategory)&&name.toLocaleLowerCase().includes(query));
-      grid.innerHTML=shown.map(([name,category,extension='pdf'])=>{
-        const filename=`${name}.${extension}`;
-        const href=`https://github.com/Abdul-HSE01/SAFETY-DATA-SHEETS/blob/main/${encodeURIComponent(filename)}`;
+      grid.innerHTML=shown.map(([name,category,filename])=>{
+        const href=`./${encodeURIComponent(filename)}`;
         return `<article class="card"><span class="file-icon">${fileIcon}</span><div class="card-copy"><h3>${name}</h3><span class="meta">${categoryNames[category]} · PDF</span></div><a class="open-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} Safety Data Sheet">${openIcon}</a></article>`;
       }).join('');
-      count.textContent=`${shown.length} document${shown.length===1?'':'s'}`;
+      count.textContent=`${shown.length} of ${documents.length} documents`;
       empty.style.display=shown.length?'none':'block';
       grid.style.display=shown.length?'grid':'none';
     }
